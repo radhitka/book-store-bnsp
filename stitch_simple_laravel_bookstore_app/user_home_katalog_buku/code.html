@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ScholarlyBooks - Katalog Utama</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f1f4f6",
+                        "primary": "#002045",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#adc7f7",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#91a0b7",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#d4e4fc",
+                        "on-surface": "#181c1e",
+                        "surface-bright": "#f7fafc",
+                        "on-background": "#181c1e",
+                        "on-secondary-fixed": "#231b00",
+                        "outline-variant": "#c4c6cf",
+                        "outline": "#74777f",
+                        "tertiary-fixed-dim": "#b8c8e0",
+                        "secondary": "#715c00",
+                        "primary-fixed": "#d6e3ff",
+                        "tertiary": "#122234",
+                        "on-secondary-container": "#745f00",
+                        "surface-container": "#ebeef0",
+                        "secondary-fixed-dim": "#e6c446",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f7fafc",
+                        "surface-container-high": "#e5e9eb",
+                        "on-tertiary-fixed": "#0d1c2e",
+                        "secondary-container": "#feda5a",
+                        "tertiary-container": "#28374a",
+                        "on-tertiary-fixed-variant": "#39485c",
+                        "on-primary-container": "#86a0cd",
+                        "surface-dim": "#d7dadc",
+                        "primary-fixed-dim": "#adc7f7",
+                        "on-surface-variant": "#43474e",
+                        "inverse-on-surface": "#eef1f3",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "error": "#ba1a1a",
+                        "surface": "#f7fafc",
+                        "on-secondary-fixed-variant": "#564500",
+                        "on-primary-fixed": "#001b3c",
+                        "primary-container": "#1a365d",
+                        "secondary-fixed": "#ffe17c",
+                        "surface-tint": "#455f88",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-highest": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "margin-desktop": "40px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface border-b border-outline-variant w-full sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<!-- Brand -->
+<div class="flex items-center gap-gutter">
+<a class="font-headline-md text-headline-md text-primary tracking-tight" href="#">ScholarlyBooks</a>
+</div>
+<!-- Search Bar (on_left as per JSON, but centralized slightly for balance in this layout) -->
+<div class="flex-1 max-w-md mx-gutter hidden md:block">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-fixed-dim transition-all" placeholder="Cari judul buku, penulis, atau ISBN..." type="text"/>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-stack-md">
+<!-- Trailing Icon Action -->
+<button aria-label="shopping_cart" class="relative p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute top-0 right-0 bg-error text-on-error font-label-sm text-label-sm w-4 h-4 rounded-full flex items-center justify-center translate-x-1/4 -translate-y-1/4">3</span>
+</button>
+<!-- Secondary Action -->
+<button class="font-label-md text-label-md text-primary hover:bg-surface-container px-4 py-2 rounded-lg transition-colors">Login</button>
+<!-- Primary Action -->
+<button class="font-label-md text-label-md bg-primary-container text-on-primary px-4 py-2 rounded-lg hover:bg-primary transition-colors shadow-sm">Register</button>
+</div>
+</div>
+<!-- Mobile Search (Visible only on small screens) -->
+<div class="md:hidden px-margin-mobile pb-4 w-full">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full text-body-md focus:outline-none focus:border-primary" placeholder="Cari buku..." type="text"/>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<div class="flex-1 max-w-container-max mx-auto w-full px-margin-desktop py-stack-lg flex flex-col md:flex-row gap-gutter">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-64 flex-shrink-0 mb-stack-lg md:mb-0">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md sticky top-24">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-md border-b border-outline-variant pb-2">Kategori</h3>
+<ul class="space-y-2">
+<li>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="w-4 h-4 text-primary border-outline-variant rounded focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Fiksi</span>
+</label>
+</li>
+<li>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="w-4 h-4 text-primary border-outline-variant rounded focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Non-Fiksi</span>
+</label>
+</li>
+<li>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input checked="" class="w-4 h-4 text-primary border-outline-variant rounded focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md text-primary font-semibold">Sains &amp; Teknologi</span>
+</label>
+</li>
+<li>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="w-4 h-4 text-primary border-outline-variant rounded focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Sejarah</span>
+</label>
+</li>
+<li>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="w-4 h-4 text-primary border-outline-variant rounded focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Filsafat</span>
+</label>
+</li>
+</ul>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-stack-lg mb-stack-md border-b border-outline-variant pb-2">Harga</h3>
+<div class="space-y-4">
+<input class="w-full accent-primary" max="1000000" min="0" type="range"/>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Rp 0</span>
+<span>Rp 1.000.000+</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas: Hero & Grid -->
+<main class="flex-1 flex flex-col gap-stack-lg">
+<!-- Hero Section (Bento-style presentation) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-base rounded-2xl overflow-hidden bg-surface-container-lowest border border-outline-variant">
+<div class="col-span-1 md:col-span-2 p-stack-lg bg-surface-container-low flex flex-col justify-center relative overflow-hidden">
+<div class="relative z-10">
+<span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm rounded-full mb-stack-md">Rilis Terbaru</span>
+<h1 class="font-display-lg text-display-lg md:text-display-lg text-on-surface mb-stack-sm">Eksplorasi Dunia Pengetahuan</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-lg">Temukan koleksi buku akademik, jurnal, dan literatur klasik terlengkap untuk mendukung riset dan studi Anda.</p>
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg hover:bg-primary transition-colors inline-flex items-center gap-2">
+                            Mulai Membaca
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Decorative Element -->
+<div class="absolute right-0 top-0 w-64 h-64 bg-primary-fixed rounded-full blur-3xl opacity-20 -translate-y-1/2 translate-x-1/3"></div>
+</div>
+<div class="col-span-1 h-64 md:h-auto bg-surface-dim relative group overflow-hidden">
+<img alt="Library Books" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A macro shot of antique, leather-bound books stacked neatly on a dark wooden shelf in a traditional library setting. The lighting is moody and academic, with warm, directional light highlighting the gold foil text on the book spines. Dust motes are visible in the beam of light, adding a sense of age and scholarly history. The overall aesthetic is rich, textured, and deeply intellectual, utilizing a palette of warm browns, deep blues, and subtle gold accents to evoke a sense of 'Scholarly Modernity'." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMQ1lp7uk9FLuNkE6BM34fkkL9qdcwntfGDo9q7ic1z2wujm7IGEXCKn2o2XBC7YKCTcCIBl2bu2y5lf8ICFUpCC1YD5kcUj9IwAJwJYVLtMJYQg7BI1rWLe3TSB_3iRLmKp7d2TU7iW6gdJXmLR_DY1FGlvNR9on0X27qV2AKlObh6Rp1aTgPKZc4Z8Ety_9OUCnhE3T7F0N6-gzQc5seMOCZDv0nuv8v72H0JohEopXcNlRUZyKPvSCpp95POmjF6pUOCAbSJaHL"/>
+<div class="absolute inset-0 bg-gradient-to-t from-tertiary-container/80 to-transparent flex items-end p-stack-md">
+<span class="font-label-md text-label-md text-on-primary">Koleksi Klasik →</span>
+</div>
+</div>
+</section>
+<!-- Book Grid Header -->
+<div class="flex justify-between items-end border-b border-outline-variant pb-2">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Katalog Buku</h2>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Urutkan:</span>
+<select class="bg-transparent border-none font-label-md text-label-md text-primary focus:ring-0 cursor-pointer p-0">
+<option>Terbaru</option>
+<option>Terpopuler</option>
+<option>Harga: Rendah ke Tinggi</option>
+</select>
+</div>
+</div>
+<!-- Book Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<!-- Book Card 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex flex-col group hover:shadow-[0_4px_6px_-1px_rgba(26,54,93,0.1)] transition-all duration-300">
+<div class="w-full aspect-[2/3] bg-surface-container mb-stack-md rounded-lg overflow-hidden relative">
+<img alt="Book Cover 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, minimalist flat lay of a modern textbook lying on a pristine white desk. Beside the book rests a sleek silver fountain pen and a pair of wire-rimmed reading glasses. The lighting is bright, high-key, and diffused, creating soft shadows indicative of a modern, well-lit study space. The color palette is strictly neutral with crisp whites, cool greys, and subtle silver tones, perfectly aligning with a minimalist, corporate academic design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8cfzHTe4Bq8mqBlquxF-2yMc3UXS2h4vO5EbPriVryo5TEYc5Q0m8UVguUWp-ijqG6daO6qwI2aQVZk4ge1hXwTkxCwIc9MDvdWFp2f6PzvgtG9z60Gt8vDTdJIlDIL72N-mCO1wk1qyRjclS6ZQAyHMWW6EHEHcgeaPfbbtmUDzw8-cHErZyeI8H-Zw_qvU86QfveYpzl9csg1J34eqHa-J1amUtrGwQasjPZ-MCGzBziS7hqkMHJojJpStnl7l0xbAWtcgGnBEg"/>
+<div class="absolute top-2 right-2">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm px-2 py-1 rounded">Sains</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col">
+<h3 class="font-headline-md text-[18px] leading-tight text-on-surface mb-1 line-clamp-2 group-hover:text-primary transition-colors">Prinsip Fisika Kuantum Modern</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-stack-sm">Dr. Richard Feynman</p>
+<div class="mt-auto flex items-center justify-between pt-stack-sm border-t border-outline-variant/50">
+<span class="font-label-md text-label-md text-primary-container">Rp 245.000</span>
+<button aria-label="Add to cart" class="p-2 text-primary hover:bg-primary-fixed rounded-full transition-colors flex items-center justify-center border border-primary/20 hover:border-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_cart">shopping_cart</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Book Card 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex flex-col group hover:shadow-[0_4px_6px_-1px_rgba(26,54,93,0.1)] transition-all duration-300">
+<div class="w-full aspect-[2/3] bg-surface-container mb-stack-md rounded-lg overflow-hidden relative">
+<div class="w-full h-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-6xl opacity-50">menu_book</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col">
+<h3 class="font-headline-md text-[18px] leading-tight text-on-surface mb-1 line-clamp-2 group-hover:text-primary transition-colors">Sejarah Peradaban Manusia</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-stack-sm">Yuval Noah Harari</p>
+<div class="mt-auto flex items-center justify-between pt-stack-sm border-t border-outline-variant/50">
+<span class="font-label-md text-label-md text-primary-container">Rp 180.000</span>
+<button aria-label="Add to cart" class="p-2 text-primary hover:bg-primary-fixed rounded-full transition-colors flex items-center justify-center border border-primary/20 hover:border-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_cart">shopping_cart</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Book Card 3 (Out of Stock Example) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex flex-col group opacity-75">
+<div class="w-full aspect-[2/3] bg-surface-container mb-stack-md rounded-lg overflow-hidden relative">
+<div class="absolute inset-0 bg-surface/40 z-10 flex items-center justify-center">
+<span class="bg-error-container text-on-error-container font-label-sm text-label-sm px-3 py-1 rounded-full shadow-sm">Habis</span>
+</div>
+<img alt="Book Cover 3" class="w-full h-full object-cover grayscale" data-alt="A close-up abstract view of book pages fanning out slightly. The texture of the high-quality paper is highly visible, illuminated by soft, natural daylight coming from an unseen window. The image has a very shallow depth of field, blurring the background into soft, creamy white bokeh. The mood is calm, focused, and scholarly, utilizing purely neutral tones to maintain a minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTHjuEmrVYwAyo9mIUXXFJ_MWp9Fhs6RM4nSvFTTHKlpx6qd2J9nhBL30ZcCTgpSTNG-6RdsHkkj3HM4-SqwTm2sJr3ELU5x0WyGJEQPLfSDoQ9OCi_q0UrIrFwBfhvDah3mI7gYtGcYs4UPz4lUz__rHsgavpVagVqt15f2poSS5UPekVM6F14bVRn0UcgweK0JYqm0lnrGrf4MMpnOw-UJl3BT6gnxgm7MVbCqCaR6tJPeCy0wvtx2QAxzJ-KhyVhN9KDiJruZ17"/>
+</div>
+<div class="flex-1 flex flex-col">
+<h3 class="font-headline-md text-[18px] leading-tight text-on-surface mb-1 line-clamp-2">Pengantar Ilmu Komputer</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-stack-sm">Alan Turing</p>
+<div class="mt-auto flex items-center justify-between pt-stack-sm border-t border-outline-variant/50">
+<span class="font-label-md text-label-md text-outline">Rp 320.000</span>
+<button aria-label="Out of stock" class="p-2 text-outline bg-surface-variant rounded-full cursor-not-allowed flex items-center justify-center" disabled="">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_cart">shopping_cart</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Book Card 4 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex flex-col group hover:shadow-[0_4px_6px_-1px_rgba(26,54,93,0.1)] transition-all duration-300">
+<div class="w-full aspect-[2/3] bg-surface-container mb-stack-md rounded-lg overflow-hidden relative">
+<img alt="Book Cover 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A top-down view of an open notebook with meticulous handwritten notes and architectural sketches, resting on a clean, light grey surface. Next to the notebook lies a pristine white coffee cup and a black drafting pencil. The scene is brightly lit with even, cool-toned light, avoiding harsh shadows. The overall composition is structured, orderly, and highly academic, utilizing a corporate-friendly palette of whites, cool greys, and deep black ink." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuZnRfSLBrbshF28br9VcOyCI2v6_n7n9EyBF9bHM87GPqQ2Xs5ofpbpbb2AWr4_1C0hErs980jI04SVufabvXc0jlMyNGp77RCsh6aMMLCpyT1e0mpg4bzzmBfWTOacuED4st-dnVww3QS1lVNssVUlKDQJu6nrFBeUFfkxy7NehJZjSm5oNpCGx3CISYXi8D1UzbpuGvKOT1C65y2jHGS3Bhw0tdDKWG82dFNFk38rUjQx2y7YEZWB3TDTr09deu5Ywpe-OiLwHW"/>
+</div>
+<div class="flex-1 flex flex-col">
+<h3 class="font-headline-md text-[18px] leading-tight text-on-surface mb-1 line-clamp-2 group-hover:text-primary transition-colors">Arsitektur Modern Abad 21</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-stack-sm">Zaha Hadid</p>
+<div class="mt-auto flex items-center justify-between pt-stack-sm border-t border-outline-variant/50">
+<span class="font-label-md text-label-md text-primary-container">Rp 450.000</span>
+<button aria-label="Add to cart" class="p-2 text-primary hover:bg-primary-fixed rounded-full transition-colors flex items-center justify-center border border-primary/20 hover:border-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_cart">shopping_cart</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="flex justify-center items-center gap-2 mt-stack-md border-t border-outline-variant pt-stack-md">
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant rounded hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center bg-primary text-on-primary font-label-md text-label-md rounded">1</button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant text-on-surface rounded hover:bg-surface-container transition-colors font-label-md text-label-md">2</button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant text-on-surface rounded hover:bg-surface-container transition-colors font-label-md text-label-md">3</button>
+<span class="text-on-surface-variant px-2">...</span>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-primary py-stack-lg border-t border-outline-variant/20 mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-container-max mx-auto space-y-stack-md md:space-y-0">
+<span class="font-headline-md text-headline-md text-on-primary">ScholarlyBooks</span>
+<div class="flex gap-stack-md">
+<a class="font-body-md text-body-md text-on-primary/80 hover:text-secondary-fixed transition-colors opacity-80 hover:opacity-100" href="#">About Us</a>
+<a class="font-body-md text-body-md text-on-primary/80 hover:text-secondary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Contact Admin</a>
+<a class="font-body-md text-body-md text-on-primary/80 hover:text-secondary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-primary/80 hover:text-secondary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+</div>
+<p class="font-body-md text-body-md text-on-primary/80">© 2024 ScholarlyBooks. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dasbor Admin - Scholarly Modernity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#93000a",
+                      "surface-container-low": "#f1f4f6",
+                      "primary": "#002045",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-primary": "#adc7f7",
+                      "error-container": "#ffdad6",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-container": "#91a0b7",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#d4e4fc",
+                      "on-surface": "#181c1e",
+                      "surface-bright": "#f7fafc",
+                      "on-background": "#181c1e",
+                      "on-secondary-fixed": "#231b00",
+                      "outline-variant": "#c4c6cf",
+                      "outline": "#74777f",
+                      "tertiary-fixed-dim": "#b8c8e0",
+                      "secondary": "#715c00",
+                      "primary-fixed": "#d6e3ff",
+                      "tertiary": "#122234",
+                      "on-secondary-container": "#745f00",
+                      "surface-container": "#ebeef0",
+                      "secondary-fixed-dim": "#e6c446",
+                      "inverse-surface": "#2d3133",
+                      "background": "#f7fafc",
+                      "surface-container-high": "#e5e9eb",
+                      "on-tertiary-fixed": "#0d1c2e",
+                      "secondary-container": "#feda5a",
+                      "tertiary-container": "#28374a",
+                      "on-tertiary-fixed-variant": "#39485c",
+                      "on-primary-container": "#86a0cd",
+                      "surface-dim": "#d7dadc",
+                      "primary-fixed-dim": "#adc7f7",
+                      "on-surface-variant": "#43474e",
+                      "inverse-on-surface": "#eef1f3",
+                      "on-primary-fixed-variant": "#2d476f",
+                      "error": "#ba1a1a",
+                      "surface": "#f7fafc",
+                      "on-secondary-fixed-variant": "#564500",
+                      "on-primary-fixed": "#001b3c",
+                      "primary-container": "#1a365d",
+                      "secondary-fixed": "#ffe17c",
+                      "surface-tint": "#455f88",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container-highest": "#e0e3e5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "margin-desktop": "40px",
+                      "container-max": "1280px",
+                      "margin-mobile": "16px",
+                      "base": "8px",
+                      "stack-lg": "32px",
+                      "gutter": "24px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        .card-shadow-hover {
+            transition: box-shadow 0.2s ease-in-out;
+        }
+        .card-shadow-hover:hover {
+            box-shadow: 0 4px 6px -1px rgba(26, 54, 93, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex antialiased">
+<!-- SideNavBar (Generated from JSON constraints) -->
+<nav class="bg-surface-container-low dark:bg-surface-container-lowest h-screen w-64 fixed left-0 top-0 border-r border-outline-variant dark:border-outline flex flex-col p-stack-md space-y-base z-50">
+<!-- Header -->
+<div class="mb-stack-lg flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant shrink-0">
+<img alt="Admin Portrait" class="w-full h-full object-cover" data-alt="A professional headshot of a mature administrative professional against a neutral background. The lighting is crisp and clear, reflecting a corporate, trustworthy aesthetic. The individual wears minimal, formal business attire, fitting for a scholarly or academic management portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp_N7HTAYFUirdWYpcxhP-g4Sr3h7S-b6XAdrcGKZAZENYOSScpnSm84ZhCeZORETx1rmqbkrta0MPJO_KvHTQkmK4Wt2tVYJ_Blle_7d0NaDE4rHQ_6SQGKFhurLK9tCHgIg3V1QzVUeaPA5E4IvCBvJrcO1P3SckbZK7TON_z8LV_zBYpduyWxQgpt26u9DlKtNuJRDwCs2hpcXNYCigunqIte0_34WY9zY2Isadtc68yGpf8kW26HcYo_B47OcGjzFPqCqC9BiE"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed truncate">Admin Portal</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Catalog Management</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-primary dark:text-primary-fixed font-bold bg-surface-container-high dark:bg-tertiary-container rounded-lg font-label-md text-label-md transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+                Books Management
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">category</span>
+                Categories
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">group</span>
+                Users
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+                Orders
+            </a>
+</div>
+<!-- CTA -->
+<div class="mt-auto pt-stack-md border-t border-outline-variant/50">
+<button class="w-full bg-primary-container text-on-primary rounded-DEFAULT py-2 px-4 font-label-md text-label-md font-semibold hover:opacity-90 transition-opacity flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add New Book
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 p-margin-desktop bg-surface min-h-screen">
+<div class="max-w-container-max mx-auto">
+<!-- Page Header -->
+<header class="mb-stack-lg flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Ringkasan Dasbor</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Pemantauan aktivitas perpustakaan digital hari ini.</p>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface-variant">24 Oktober 2023</p>
+</div>
+</header>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-stack-lg">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md card-shadow-hover flex flex-col justify-between h-[140px]">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Buku</span>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">library_books</span>
+</div>
+</div>
+<div>
+<span class="font-display-lg text-display-lg text-primary block leading-none">12,450</span>
+<span class="font-label-sm text-label-sm text-secondary-container mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +124 bulan ini
+                        </span>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md card-shadow-hover flex flex-col justify-between h-[140px]">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Pengguna</span>
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[18px]">people</span>
+</div>
+</div>
+<div>
+<span class="font-display-lg text-display-lg text-primary block leading-none">8,432</span>
+<span class="font-label-sm text-label-sm text-secondary-container mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +56 minggu ini
+                        </span>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md card-shadow-hover flex flex-col justify-between h-[140px]">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Pesanan</span>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</div>
+</div>
+<div>
+<span class="font-display-lg text-display-lg text-primary block leading-none">1,845</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">remove</span> Stabil
+                        </span>
+</div>
+</div>
+</section>
+<!-- Recent Orders Section -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden card-shadow-hover">
+<div class="p-stack-md border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-primary">Pesanan Terbaru</h3>
+<button class="font-label-md text-label-md text-primary hover:underline flex items-center gap-1">
+                        Lihat Semua <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr>
+<th class="p-stack-md border-b border-outline-variant font-label-md text-label-md text-on-surface-variant uppercase tracking-wider bg-surface-bright">ID Pesanan</th>
+<th class="p-stack-md border-b border-outline-variant font-label-md text-label-md text-on-surface-variant uppercase tracking-wider bg-surface-bright">Pengguna</th>
+<th class="p-stack-md border-b border-outline-variant font-label-md text-label-md text-on-surface-variant uppercase tracking-wider bg-surface-bright">Tanggal</th>
+<th class="p-stack-md border-b border-outline-variant font-label-md text-label-md text-on-surface-variant uppercase tracking-wider bg-surface-bright">Jumlah</th>
+<th class="p-stack-md border-b border-outline-variant font-label-md text-label-md text-on-surface-variant uppercase tracking-wider bg-surface-bright">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-stack-md border-b border-outline-variant/50 font-label-md">#ORD-9021</td>
+<td class="p-stack-md border-b border-outline-variant/50">Dr. Budi Santoso</td>
+<td class="p-stack-md border-b border-outline-variant/50 text-on-surface-variant">24 Okt 2023</td>
+<td class="p-stack-md border-b border-outline-variant/50 font-label-md">Rp 450.000</td>
+<td class="p-stack-md border-b border-outline-variant/50">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-[#C6F6D5] text-[#22543D]">Terkirim</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-stack-md border-b border-outline-variant/50 font-label-md">#ORD-9022</td>
+<td class="p-stack-md border-b border-outline-variant/50">Prof. Siti Aminah</td>
+<td class="p-stack-md border-b border-outline-variant/50 text-on-surface-variant">24 Okt 2023</td>
+<td class="p-stack-md border-b border-outline-variant/50 font-label-md">Rp 125.000</td>
+<td class="p-stack-md border-b border-outline-variant/50">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-[#FEFCBF] text-[#745F00]">Menunggu</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-stack-md border-b border-outline-variant/50 font-label-md">#ORD-9023</td>
+<td class="p-stack-md border-b border-outline-variant/50">Andi Pratama, M.Sc.</td>
+<td class="p-stack-md border-b border-outline-variant/50 text-on-surface-variant">23 Okt 2023</td>
+<td class="p-stack-md border-b border-outline-variant/50 font-label-md">Rp 890.000</td>
+<td class="p-stack-md border-b border-outline-variant/50">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-[#C6F6D5] text-[#22543D]">Terkirim</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-stack-md border-b border-outline-variant/50 font-label-md">#ORD-9024</td>
+<td class="p-stack-md border-b border-outline-variant/50">Perpustakaan Daerah</td>
+<td class="p-stack-md border-b border-outline-variant/50 text-on-surface-variant">22 Okt 2023</td>
+<td class="p-stack-md border-b border-outline-variant/50 font-label-md">Rp 2.450.000</td>
+<td class="p-stack-md border-b border-outline-variant/50">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-[#C6F6D5] text-[#22543D]">Terkirim</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-stack-md font-label-md">#ORD-9025</td>
+<td class="p-stack-md">Rina Wijaya</td>
+<td class="p-stack-md text-on-surface-variant">22 Okt 2023</td>
+<td class="p-stack-md font-label-md">Rp 85.000</td>
+<td class="p-stack-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-[#FEFCBF] text-[#745F00]">Menunggu</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</body></html>
